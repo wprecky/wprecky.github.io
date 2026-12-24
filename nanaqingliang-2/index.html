@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>娜娜轻量版线路检测_线路稳定性检测_延迟丢包检测</title>
+<meta name="description" content="娜娜轻量版线路检测，提供线路稳定性、延迟与丢包检测指引，解读检测结果，梳理节点选择与排查思路，帮助你判断娜娜轻量版线路检测是否正常。">
+<meta name="keywords" content="娜娜轻量版线路检测,线路稳定性检测,延迟丢包检测">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:title" content="娜娜轻量版线路检测_线路稳定性检测_延迟丢包检测">
+<meta property="og:description" content="了解娜娜轻量版线路检测的核心指标、操作步骤与结果解读，快速判断网络线路质量。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"娜娜轻量版线路检测",
+      "url":"https://example.com/",
+      "description":"娜娜轻量版线路检测指引平台，涵盖线路稳定性检测、延迟丢包检测与结果解读。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"娜娜轻量版线路检测",
+      "url":"https://example.com/",
+      "slogan":"让每一次线路检测都清晰可读",
+      "foundingDate":"2021-03-18"
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#0f3f8f;
+  --accent:#3fb6a8;
+  --ink:#17233a;
+  --ink-2:#4a5a72;
+  --line:#dde4ef;
+  --bg:#f4f7fc;
+  --card:#ffffff;
+  --shadow:0 10px 30px rgba(23,35,58,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-deep);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{
+  font-weight:800;font-size:1.15rem;letter-spacing:.02em;color:var(--brand-deep);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent))}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  border-radius:10px;padding:.45rem .8rem;font-size:.9rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid rgba(31,111,235,.35);outline-offset:2px}
+.nav ul{list-style:none;display:flex;gap:.35rem;margin:0;padding:0;flex-wrap:wrap}
+.nav a{
+  display:block;padding:.4rem .75rem;border-radius:999px;color:var(--ink-2);
+  font-size:.94rem;transition:background .25s,color .25s;
+}
+.nav a:hover,.nav a:focus-visible{background:rgba(31,111,235,.1);color:var(--brand-deep);text-decoration:none}
+.nav a[aria-current="true"]{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(1100px 420px at 12% -10%,rgba(63,182,168,.28),transparent 60%),
+    linear-gradient(135deg,#0f2f63 0%,#17468f 48%,#1f6feb 100%);
+  color:#eaf2ff;padding:4.4rem 0 3.6rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,4.2vw,2.7rem);line-height:1.35;margin:0 0 1rem;font-weight:800}
+.hero p{margin:0 0 1.1rem;color:#cfe0fb;font-size:1.02rem}
+.pill{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.28rem .8rem;border-radius:999px;font-size:.82rem;margin-bottom:1rem;letter-spacing:.04em}
+.btn{
+  display:inline-block;padding:.7rem 1.3rem;border-radius:10px;font-weight:700;
+  background:var(--accent);color:#062a26;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(63,182,168,.35);text-decoration:none}
+.btn.ghost{background:transparent;color:#eaf2ff;border:1px solid rgba(255,255,255,.5);margin-left:.6rem}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:1.2rem 1.3rem;
+}
+.hero-card h2{font-size:1rem;margin:0 0 .8rem;color:#fff}
+.metric{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px dashed rgba(255,255,255,.22);font-size:.92rem}
+.metric:last-child{border-bottom:0}
+.metric b{color:#9ff2e5}
+
+/* sections */
+section{padding:3.4rem 0}
+.section-head{max-width:760px;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.35rem,2.8vw,1.85rem);margin:0 0 .6rem;color:var(--brand-deep)}
+.section-head p{margin:0;color:var(--ink-2)}
+.tag{display:inline-block;font-size:.78rem;letter-spacing:.12em;color:var(--accent);
+  font-weight:700;text-transform:uppercase;margin-bottom:.4rem}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem}
+.grid.c3{grid-template-columns:repeat(3,1fr)}
+.grid.c2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);border-color:rgba(31,111,235,.4);box-shadow:0 16px 36px rgba(23,35,58,.12)}
+.card h3{margin:.2rem 0 .5rem;font-size:1.06rem}
+.card p{margin:0;color:var(--ink-2);font-size:.94rem}
+.card .num{font-size:.8rem;font-weight:800;color:var(--brand);letter-spacing:.08em}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.4rem 1rem;font-size:.9rem;cursor:pointer;transition:all .2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.search{
+  margin-left:auto;display:flex;gap:.5rem;align-items:center;
+}
+.search input{
+  border:1px solid var(--line);border-radius:10px;padding:.5rem .85rem;font-size:.92rem;min-width:200px;
+  color:var(--ink);background:#fff;
+}
+.search input:focus-visible{outline:3px solid rgba(31,111,235,.3);outline-offset:1px;border-color:var(--brand)}
+.note{font-size:.86rem;color:var(--ink-2);margin:.2rem 0 0}
+.result-empty{display:none;padding:1.4rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff;color:var(--ink-2)}
+
+/* timeline / steps */
+.steps{counter-reset:step;display:grid;gap:1rem}
+.step{
+  background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+  border-radius:12px;padding:1.1rem 1.2rem;
+}
+.step h3{margin:0 0 .35rem;font-size:1.02rem;display:flex;gap:.6rem;align-items:center}
+.step h3::before{
+  counter-increment:step;content:counter(step);
+  width:26px;height:26px;flex:0 0 26px;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:.82rem;display:grid;place-items:center;font-weight:700;
+}
+.step p{margin:0;color:var(--ink-2);font-size:.94rem}
+
+/* result table */
+.table-scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.92rem}
+th,td{padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#eef4fd;color:var(--brand-deep);font-weight:700}
+tbody tr:hover{background:#f6f9ff}
+td .ok{color:#157a4c;font-weight:700}
+td .warn{color:#a86400;font-weight:700}
+td .bad{color:#b3231f;font-weight:700}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;cursor:pointer;
+  padding:1rem 1.1rem;font-size:.98rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f5f9ff}
+.faq-q:focus-visible{outline:3px solid rgba(31,111,235,.3);outline-offset:-3px}
+.faq-q .mark{color:var(--brand);transition:transform .25s;flex:0 0 auto}
+.faq-item.open .faq-q .mark{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-a p{margin:.2rem 0 1rem;color:var(--ink-2);font-size:.93rem}
+.faq-item.open .faq-a{max-height:420px}
+
+/* interactive panel */
+.panel{
+  background:linear-gradient(135deg,#eef4ff,#e8fbf7);
+  border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;
+}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+.btn-sm{
+  border:1px solid var(--brand);background:#fff;color:var(--brand-deep);
+  border-radius:10px;padding:.5rem 1rem;font-size:.9rem;cursor:pointer;font-weight:600;
+  transition:all .2s;
+}
+.btn-sm:hover{background:var(--brand);color:#fff;text-decoration:none}
+.btn-sm.active{background:var(--brand);color:#fff}
+.btn-sm:focus-visible{outline:3px solid rgba(31,111,235,.35);outline-offset:2px}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:10px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* footer */
+footer{background:#0f2036;color:#b9c8de;padding:2.6rem 0 1.6rem;margin-top:1rem}
+footer h4{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer a{color:#b9c8de}
+footer a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+.foot-list{list-style:none;margin:0;padding:0}
+.foot-list li{margin-bottom:.45rem;font-size:.92rem}
+.copy{margin-top:1.6rem;border-top:1px solid rgba(255,255,255,.14);padding-top:1rem;font-size:.85rem;color:#8ea3c0}
+
+/* top button */
+#top{
+  position:fixed;right:20px;bottom:26px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  display:none;place-items:center;z-index:120;box-shadow:0 10px 24px rgba(31,111,235,.35);
+}
+#top.show{display:grid}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .grid.c3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .search{margin-left:0}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav{width:100%;display:none}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem;padding:.6rem 0}
+  .nav a{padding:.6rem .8rem;border-radius:8px}
+  .head-inner{flex-wrap:wrap}
+  .grid.c3,.grid.c2{grid-template-columns:1fr}
+  .hero{padding:3rem 0 2.6rem}
+  .search input{min-width:0;width:100%}
+  .search{width:100%}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top-anchor"><span class="dot"></span>娜娜轻量版线路检测</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#metrics">核心指标</a></li>
+        <li><a href="#steps">检测步骤</a></li>
+        <li><a href="#read">结果解读</a></li>
+        <li><a href="#guide">条目筛选</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top-anchor">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">线路质量 · 稳定性 · 延迟 · 丢包</span>
+        <h1 id="hero-title">娜娜轻量版线路检测：把线路状况看清、看准</h1>
+        <p>娜娜轻量版线路检测聚焦三件事：线路是否稳定、延迟是否可控、丢包是否异常。页面整理了指标含义、检测流程与结果判读方法，帮助你在遇到波动时快速定位问题来源，而不是凭感觉反复重启。</p>
+        <a class="btn" href="#steps">查看检测步骤</a>
+        <a class="btn ghost" href="#read">阅读结果解读</a>
+      </div>
+      <aside class="hero-card" aria-label="线路检测关键指标概览">
+        <h2>一次检测会关注什么</h2>
+        <div class="metric"><span>往返延迟</span><b>越低越稳</b></div>
+        <div class="metric"><span>丢包率</span><b>0% 为理想</b></div>
+        <div class="metric"><span>抖动幅度</span><b>波动越小越好</b></div>
+        <div class="metric"><span>连续性</span><b>持续取样更可信</b></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 核心指标 -->
+  <section id="metrics" aria-labelledby="metrics-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">核心指标</span>
+        <h2 id="metrics-title">娜娜轻量版线路检测关注的四类数据</h2>
+        <p>做线路稳定性检测时，单次测速结果参考价值有限，连续采样才能反映真实体验。下面四项指标相互印证，构成判断的基础。</p>
+      </div>
+      <div class="grid c3">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>往返延迟</h3>
+          <p>延迟反映数据来回一趟所需的时间。数值被截段时，可以分段对比本地网关、运营商骨干与目标节点，快速缩小排查范围。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>丢包率</h3>
+          <p>丢包是体验变差最直接的信号。偶发的单点丢包多与瞬时拥塞有关，持续丢包则需要检查链路中段与本地网络环境。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>抖动幅度</h3>
+          <p>抖动体现延迟的波动程度。抖动用 0 到 5、5 到 20、20 以上三个区间描述时，一般意味着体验从顺畅、可感到卡顿的递进。</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>链路连续性</h3>
+          <p>连续多轮检测能够区分“偶发抖动”与“结构性劣化”。建议在同一次会话中保留多组记录，再进行横向比较。</p>
+        </article>
+        <article class="card">
+          <span class="num">05</span>
+          <h3>路径跳数</h3>
+          <p>跳数越多，中间环节越复杂，出现波动的概率也越高。路径信息能解释为什么同一时段不同节点的线路表现不一致。</p>
+        </article>
+        <article class="card">
+          <span class="num">06</span>
+          <h3>时段差异</h3>
+          <p>高峰与低峰的数据要分开看。把结果按时间打标，更容易判断是资源调度问题还是本地环境问题。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 检测步骤 -->
+  <section id="steps" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">操作流程</span>
+        <h2 id="steps-title">娜娜轻量版线路检测的标准五步</h2>
+        <p>按顺序完成下面五个步骤，得到的结论比随手点一次更有说服力。整个过程通常不超过十分钟。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>确认检测环境</h3>
+          <p>关闭占用带宽的后台任务，优先使用有线连接做基线检测；若使用无线，请记录信号强度与频段，避免把无线波动误判为线路问题。</p>
+        </article>
+        <article class="step">
+          <h3>记录本地基线</h3>
+          <p>先测一次本地网关与公共节点的延迟，作为参照。本地基线正常而远端异常，说明问题更可能出现在外部链路上。</p>
+        </article>
+        <article class="step">
+          <h3>执行连续采样</h3>
+          <p>对同一目标连续取样，记录延迟、丢包与抖动。连续采样能过滤掉单次偶然值，让线路稳定性检测的结论更可靠。</p>
+        </article>
+        <article class="step">
+          <h3>交叉对比节点</h3>
+          <p>选择两到三个节点交替检测，比较延迟与丢包差异。差异集中在单个节点时，优先怀疑该节点本身；全节点同步劣化时，则看本地或出口。</p>
+        </article>
+        <article class="step">
+          <h3>整理记录并复盘</h3>
+          <p>把时间、节点、延迟、丢包、抖动写入同一张表，保留异常片段。复盘时按时间段回看，往往能发现规律性波动。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结果解读 -->
+  <section id="read" aria-labelledby="read-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">结果解读</span>
+        <h2 id="read-title">延迟丢包检测的常见组合与含义</h2>
+        <p>同样的数值组合，指向的问题并不相同。下表把常见情形与对应的排查方向放在一起，便于对照使用。</p>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption class="note" style="caption-side:bottom;text-align:left;padding:.6rem 1rem">以下为娜娜轻量版线路检测中的经验性判读，实际结果请结合本地环境综合判断。</caption>
+          <thead>
+            <tr><th scope="col">现象组合</th><th scope="col">典型含义</th><th scope="col">建议动作</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>延迟低、丢包 0%、抖动小</td><td><span class="ok">线路健康</span></td><td>保持现有节点，继续定期复测</td></tr>
+            <tr><td>延迟低、偶发丢包</td><td><span class="warn">瞬时拥塞或无线干扰</span></td><td>延长采样时长，确认是否持续</td></tr>
+            <tr><td>延迟高、丢包 0%</td><td><span class="warn">路径绕行</span></td><td>更换节点，比较不同路径跳数</td></tr>
+            <tr><td>延迟高、持续丢包</td><td><span class="bad">链路劣化</span></td><td>分段排查，优先确认出口与中段</td></tr>
+            <tr><td>数值剧烈波动</td><td><span class="warn">本地负载或网络抖动</span></td><td>关闭占带宽任务，重做基线检测</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 条目筛选 -->
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">知识条目</span>
+        <h2 id="guide-title">按问题类型查找线路检测要点</h2>
+        <p>点击标签或输入关键词，可以快速筛出与当前问题最相关的条目。筛选只作用于本页内容，刷新后恢复全部显示。</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="按类型筛选条目">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="指标" aria-pressed="false">指标</button>
+          <button class="chip" type="button" data-filter="排查" aria-pressed="false">排查</button>
+          <button class="chip" type="button" data-filter="工具" aria-pressed="false">工具</button>
+          <button class="chip" type="button" data-filter="场景" aria-pressed="false">场景</button>
+        </div>
+        <div class="search">
+          <label for="kw" class="note" style="margin:0">搜索</label>
+          <input id="kw" type="search" placeholder="如：丢包、抖动、高峰">
+        </div>
+      </div>
+      <div class="grid c2" id="entryList">
+        <article class="card entry" data-cat="指标" data-text="延迟 抖动 区间 判读 稳定性">
+          <h3>延迟与抖动为什么要一起看</h3>
+          <p>延迟给出平均值，抖动说明波动范围。同样平均延迟下，抖动大的线路在连续传输时体验明显更差，因此在娜娜轻量版线路检测中两者始终成对记录。</p>
+        </article>
+        <article class="card entry" data-cat="排查" data-text="丢包 分段 网关 出口 中段">
+          <h3>丢包分段排查的最小路径</h3>
+          <p>依次检测本地网关、运营商出口与目标节点，把丢包定位在第一跳、中间跳还是终点。分段结果能避免在没有依据的情况下反复更换节点。</p>
+        </article>
+        <article class="card entry" data-cat="工具" data-text="连续采样 记录 表格 复测">
+          <h3>连续采样记录表的写法</h3>
+          <p>字段建议包含时间、节点、延迟、丢包、抖动与备注。备注用来写明当时是否处于高峰、是否在下载大文件，便于日后复盘时还原场景。</p>
+        </article>
+        <article class="card entry" data-cat="场景" data-text="高峰 时段 波动 资源 调度">
+          <h3>高峰时段波动的处理思路</h3>
+          <p>高峰期全节点同步劣化，多半与出口拥塞或时段调度相关；只有个别节点波动，则优先考虑该节点负载。两类情形的应对方式完全不同。</p>
+        </article>
+        <article class="card entry" data-cat="指标" data-text="跳数 路径 绕行 节点 选择">
+          <h3>跳数与绕行判断</h3>
+          <p>跳数异常增加通常意味着路径绕行。此时延迟往往同步上升，但丢包未必变化，属于可优化但不紧急的情形。</p>
+        </article>
+        <article class="card entry" data-cat="排查" data-text="无线 信号 频段 干扰 有线">
+          <h3>无线环境造成的假丢包</h3>
+          <p>信号弱或频段拥挤时，无线侧的重传会被误读成线路丢包。先切到有线做一次对照检测，能够排除大部分误判。</p>
+        </article>
+      </div>
+      <p class="result-empty" id="emptyTip">没有匹配的条目，请更换关键词或切回“全部”。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">常见问题</span>
+        <h2 id="faq-title">关于娜娜轻量版线路检测的疑问</h2>
+        <p>以下问题来自日常检测中最常遇到的情况，点击标题展开查看。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">一次检测需要多长时间？<span class="mark">＋</span></button>
+          <div class="faq-a"><p>建议连续采样不少于三分钟，覆盖多个时间窗口。时间过短容易把偶发抖动当成稳定状态，也无法反映高峰与低谷的差异。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">延迟高但丢包为零，需要处理吗？<span class="mark">＋</span></button>
+          <div class="faq-a"><p>多数属于路径绕行，体验上表现为响应偏慢但不中断。可以先比较不同节点的跳数，选择路径更直接的节点再复测。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么不同设备测出的结果不一样？<span class="mark">＋</span></button>
+          <div class="faq-a"><p>设备网卡、驱动与后台占用都会影响结果。做线路稳定性检测时，尽量固定在同一台设备上比较，减少变量干扰。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">检测结果很理想，还需要定期复测吗？<span class="mark">＋</span></button>
+          <div class="faq-a"><p>需要。线路状态会随负载与时段变化，定期复测能提早发现劣化趋势，避免在关键时刻才被动应对。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动面板 -->
+  <section aria-labelledby="fix-title">
+    <div class="wrap">
+      <div class="panel">
+        <span class="tag">互动</span>
+        <h2 id="fix-title" style="margin:.2rem 0 .6rem;color:var(--brand-deep)">把这份检测要点留在手边</h2>
+        <p style="margin:0;color:var(--ink-2)">收藏常用条目、复制链接或分享给同组同事，都能让下次娜娜轻量版线路检测更快进入状态。</p>
+        <div class="actions">
+          <button class="btn-sm" id="likeBtn" type="button" aria-pressed="false">有用 <span id="likeNum">128</span></button>
+          <button class="btn-sm" id="favBtn" type="button" aria-pressed="false">收藏条目</button>
+          <button class="btn-sm" id="copyBtn" type="button">复制链接</button>
+          <button class="btn-sm" id="shareBtn" type="button">分享提示</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>娜娜轻量版线路检测</h4>
+        <p style="margin:0;font-size:.92rem">以清晰指标呈现线路真实状态，帮助判断线路稳定性检测与延迟丢包检测结果，减少盲目更换节点的试错成本。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul class="foot-list">
+          <li><a href="#metrics">核心指标</a></li>
+          <li><a href="#steps">检测步骤</a></li>
+          <li><a href="#read">结果解读</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>检测建议</h4>
+        <ul class="foot-list">
+          <li>固定设备与环境做对照</li>
+          <li>连续采样不少于三分钟</li>
+          <li>记录时段与节点信息</li>
+          <li>异常片段保留原始数据</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© <span id="year">2026</span> 娜娜轻量版线路检测 · 页面内容为线路检测方法整理，仅供学习与参考。</div>
+  </div>
+</footer>
+
+<button id="top" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 条目筛选 */
+  var chips = document.querySelectorAll('#chips .chip');
+  var entries = document.querySelectorAll('#entryList .entry');
+  var kw = document.getElementById('kw');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = kw.value.trim().toLowerCase();
+    var visible = 0;
+    entries.forEach(function(el){
+      var catOk = (currentFilter === 'all') || (el.dataset.cat === currentFilter);
+      var textOk = !q || (el.dataset.text + el.textContent).toLowerCase().indexOf(q) > -1;
+      var show = catOk && textOk;
+      el.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.style.display = visible === 0 ? 'block' : 'none';
+  }
+  chips.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      chips.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      currentFilter = btn.dataset.filter;
+      applyFilter();
+    });
+  });
+  kw.addEventListener('input', applyFilter);
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', String(open));
+      q.querySelector('.mark').textContent = open ? '＋' : '＋';
+    });
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeNum = document.getElementById('likeNum');
+  likeBtn.addEventListener('click', function(){
+    var pressed = likeBtn.getAttribute('aria-pressed') === 'true';
+    likeBtn.setAttribute('aria-pressed', String(!pressed));
+    likeBtn.classList.toggle('active', !pressed);
+    likeNum.textContent = pressed ? 128 : 129;
+    showToast(pressed ? '已取消标记有用' : '感谢反馈，已记为有用');
+  });
+
+  /* 收藏 */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var pressed = favBtn.getAttribute('aria-pressed') === 'true';
+    favBtn.setAttribute('aria-pressed', String(!pressed));
+    favBtn.classList.toggle('active', !pressed);
+    favBtn.textContent = pressed ? '收藏条目' : '已收藏 ✓';
+    showToast(pressed ? '已取消收藏' : '已收藏该条目');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制到剪贴板'); }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: document.title, url: location.href}).catch(function(){});
+    }else{
+      showToast('请复制链接后分享给同事或群组');
+    }
+  });
+
+  /* 回到顶部 */
+  var topBtn = document.getElementById('top');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮 */
+  var navLinks = document.querySelectorAll('.nav a');
+  var sections = [];
+  navLinks.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var sec = document.getElementById(id);
+    if(sec) sections.push({id:id, el:sec, link:a});
+  });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(list){
+      list.forEach(function(entry){
+        if(entry.isIntersecting){
+          sections.forEach(function(s){ s.link.setAttribute('aria-current','false'); });
+          var found = sections.find(function(s){ return s.el === entry.target; });
+          if(found) found.link.setAttribute('aria-current','true');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s.el); });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
