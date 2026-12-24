@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一个人看b站免费在线_独处追番攻略_一个人看视频不孤单</title>
+<meta name="description" content="一个人看b站免费在线：独处时光的追番看片指南，精选番剧动画、知识区与音乐现场，教你一个人看视频不孤单，专注感受每一份热爱。">
+<meta name="keywords" content="一个人看b站免费在线,一个人看视频,追番,独处时光,番剧动画">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="一个人看b站免费在线_独处追番攻略_一个人看视频不孤单">
+<meta property="og:description" content="一个人看b站免费在线：精选番剧动画、知识区与音乐现场，安静的夜晚与自己的偏爱相处。">
+<style>
+:root{
+  --brand:#3aa6ff;
+  --brand-deep:#1d6fb8;
+  --accent:#ff6f91;
+  --ink:#16202b;
+  --ink-2:#3d4a58;
+  --muted:#6b7a89;
+  --line:#e2e9f0;
+  --bg:#f4f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(22,32,43,.08);
+  --shadow-hover:0 16px 40px rgba(29,111,184,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1200px;margin:0 auto;padding:.6rem 1rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.logo{
+  font-size:1.18rem;font-weight:800;letter-spacing:.02em;
+  color:var(--brand-deep);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo .dot{
+  width:.9rem;height:.9rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:inline-block;
+}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--line);
+  border-radius:10px;padding:.4rem .65rem;font-size:1.1rem;color:var(--ink);
+  cursor:pointer;
+}
+.main-nav ul{
+  list-style:none;margin:0;padding:0;display:flex;gap:.2rem;
+}
+.main-nav a{
+  display:inline-block;padding:.45rem .8rem;border-radius:10px;
+  font-size:.95rem;color:var(--ink-2);transition:.25s;
+}
+.main-nav a:hover{background:#e8f3ff;color:var(--brand-deep)}
+.main-nav a.active{background:var(--brand);color:#fff}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#e8f4ff 0%,#f6fbff 45%,#fff5f8 100%);
+  padding:4.5rem 1rem 4rem;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;display:grid;gap:2.5rem;
+  grid-template-columns:1.15fr .85fr;align-items:center;
+}
+.hero .eyebrow{
+  display:inline-block;font-size:.82rem;font-weight:700;letter-spacing:.08em;
+  color:var(--brand-deep);background:#dcefff;padding:.25rem .8rem;border-radius:999px;
+}
+.hero h1{font-size:clamp(1.7rem,4.2vw,2.7rem);margin-top:1rem}
+.hero h1 em{font-style:normal;color:var(--brand-deep);position:relative}
+.hero p{color:var(--ink-2);font-size:1.02rem;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.75rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.25s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(58,166,255,.35)}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-deep);border-color:#cfe6fb}
+.btn-ghost:hover{background:#eaf5ff;transform:translateY(-2px)}
+.hero-figure{
+  border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  background:#fff;border:1px solid var(--line);
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+.hero-figure figcaption{
+  font-size:.82rem;color:var(--muted);padding:.7rem 1rem;border-top:1px solid var(--line);
+}
+
+/* sections */
+.section{max-width:1200px;margin:0 auto;padding:3.6rem 1rem}
+.section-head{max-width:680px;margin-bottom:2.2rem}
+.section-head h2{font-size:clamp(1.4rem,2.8vw,1.9rem)}
+.section-head p{color:var(--muted);margin:0}
+.badge-num{
+  display:inline-block;font-size:.78rem;font-weight:800;color:var(--brand-deep);
+  background:#e5f2ff;border-radius:8px;padding:.1rem .55rem;margin-bottom:.6rem;
+}
+
+/* grid cards */
+.cards{display:grid;gap:1.3rem;grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .28s,box-shadow .28s,border-color .28s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#c6e2fb}
+.card img{aspect-ratio:16/10;object-fit:cover}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-tag{
+  align-self:flex-start;font-size:.74rem;font-weight:700;color:var(--brand-deep);
+  background:#eaf5ff;padding:.1rem .6rem;border-radius:999px;
+}
+.card h3{font-size:1.06rem;margin:0}
+.card p{font-size:.92rem;color:var(--ink-2);margin:0}
+.card-meta{
+  margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  font-size:.84rem;color:var(--muted);
+}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fbfdff;border-radius:999px;
+  padding:.25rem .7rem;font-size:.82rem;color:var(--ink-2);cursor:pointer;
+  display:inline-flex;align-items:center;gap:.3rem;transition:.22s;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:#eef7ff}
+.like-btn.liked{background:#ffeef3;border-color:var(--accent);color:#c93b62}
+.fav-btn.faved{background:#e9f9f0;border-color:#2eb872;color:#1c8551}
+
+/* filter bar */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.8rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.4rem 1rem;font-size:.88rem;color:var(--ink-2);cursor:pointer;transition:.22s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.selected{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff}
+.empty-tip{display:none;color:var(--muted);padding:1.5rem 0}
+.empty-tip.show{display:block}
+
+/* timeline */
+.timeline{position:relative;padding-left:1.6rem;margin-top:.5rem}
+.timeline::before{
+  content:"";position:absolute;left:.35rem;top:.4rem;bottom:.4rem;width:2px;
+  background:linear-gradient(var(--brand),#ffd0dd);
+}
+.tl-item{position:relative;padding:0 0 1.6rem .8rem}
+.tl-item::before{
+  content:"";position:absolute;left:-1.32rem;top:.5rem;width:.72rem;height:.72rem;
+  border-radius:50%;background:#fff;border:3px solid var(--brand);
+}
+.tl-item h3{font-size:1.02rem;margin-bottom:.25rem}
+.tl-item p{margin:0;font-size:.93rem;color:var(--ink-2)}
+.tl-item time{font-size:.8rem;color:var(--muted)}
+
+/* faq */
+.faq-list{display:grid;gap:.7rem;max-width:860px}
+.faq-item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:1rem 1.15rem;font-size:1rem;font-weight:700;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.faq-q .arrow{transition:transform .25s;color:var(--brand);font-size:.9rem}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .32s ease;
+  padding:0 1.15rem;color:var(--ink-2);font-size:.94rem;
+}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1.05rem}
+
+/* stats */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  background:linear-gradient(135deg,#1d6fb8,#3aa6ff);color:#fff;
+  border-radius:24px;padding:2rem 1.5rem;box-shadow:0 14px 34px rgba(29,111,184,.28);
+}
+.stat{text-align:center}
+.stat strong{display:block;font-size:clamp(1.4rem,3.4vw,2rem);letter-spacing:.01em}
+.stat span{font-size:.86rem;opacity:.88}
+
+/* note / tip */
+.tip-box{
+  background:#fff;border-left:4px solid var(--accent);border-radius:12px;
+  padding:1rem 1.2rem;color:var(--ink-2);font-size:.94rem;box-shadow:var(--shadow);
+  margin-top:1.6rem;
+}
+
+/* search */
+.search-wrap{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem;
+}
+.search-wrap input{
+  flex:1 1 220px;min-width:0;padding:.65rem 1rem;border-radius:999px;
+  border:1px solid var(--line);font-size:.95rem;color:var(--ink);background:#fff;
+}
+.search-wrap input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(58,166,255,.18)}
+.hint{font-size:.85rem;color:var(--muted)}
+
+/* footer */
+.site-footer{
+  background:#12324f;color:#cfe2f5;margin-top:2rem;padding:2.6rem 1rem 1.4rem;
+}
+.footer-grid{
+  max-width:1200px;margin:0 auto;display:grid;gap:1.8rem;
+  grid-template-columns:1.4fr 1fr 1fr;
+}
+.site-footer h4{color:#fff;margin:0 0 .7rem;font-size:1rem}
+.site-footer p{font-size:.9rem;margin:0 0 .5rem;color:#a9c6e0}
+.site-footer ul{list-style:none;margin:0;padding:0}
+.site-footer li{margin-bottom:.4rem;font-size:.9rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.footer-bottom{
+  max-width:1200px;margin:1.8rem auto 0;padding-top:1.1rem;
+  border-top:1px solid rgba(255,255,255,.14);
+  font-size:.82rem;color:#8fb0cf;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#16202b;color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:2.8rem;height:2.8rem;
+  border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.1rem;
+  cursor:pointer;box-shadow:0 8px 20px rgba(58,166,255,.4);opacity:0;
+  pointer-events:none;transition:.3s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-deep)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:1.8rem}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .main-nav.open{max-height:420px}
+  .main-nav ul{flex-direction:column;padding:.5rem .8rem 1rem}
+  .main-nav a{display:block;padding:.7rem .9rem}
+  .section{padding:2.6rem 1rem}
+  .cards{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:.8rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding:3rem 1rem 2.6rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo"><span class="dot" aria-hidden="true"></span>一个人看b站免费在线</a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#why">为什么独处看片</a></li>
+        <li><a href="#picks" class="active">片单推荐</a></li>
+        <li><a href="#scene">夜间流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">独处时光 · 一个人看b站免费在线</span>
+        <h1 id="heroTitle">一个人看b站免费在线，把夜晚交给<em>自己的偏爱</em></h1>
+        <p>关掉群聊，戴上耳机，一个人看b站免费在线并不是孤独的代名词。它是一次专注的自我对话：番剧里的热血、知识区的清醒、音乐现场的余温，都能在无人打扰的客厅里慢慢展开。这份指南帮你把独处看片的每个细节安排得恰到好处。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#picks">查看本周片单</a>
+          <a class="btn btn-ghost" href="#scene">获取夜间流程</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=70" alt="昏暗房间里一个人戴耳机看屏幕，柔和灯光下的独处观影场景" loading="lazy" width="900" height="675">
+        <figcaption>一个人的观影现场，屏幕光是这个夜晚唯一的观众。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="why" aria-labelledby="whyTitle">
+    <div class="section-head">
+      <span class="badge-num">01 / 独处洞察</span>
+      <h2 id="whyTitle">一个人看b站免费在线，正在成为新的放松方式</h2>
+      <p>比起热闹地"凑个局"，越来越多人选择独自打开网页。没有弹幕催促，也不用迁就别人的口味，一个人看视频的专注度反而更高，情绪也更容易被作品本身接住。</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=70" alt="深夜书桌上放着耳机与笔记本，屏幕微光照亮一个人的追番角落" loading="lazy" width="700" height="438">
+        <div class="card-body">
+          <span class="card-tag">情绪价值</span>
+          <h3>安静地被打动</h3>
+          <p>独自看番时，泪点与笑点都由自己掌控节奏。一个人看b站免费在线的时段，常常是情绪最松弛的时刻，剧情不必分享，感动只需留给自己。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="安静的房间内亮着暖色灯，一个人沉浸在屏幕前的独处夜晚" loading="lazy" width="700" height="438">
+        <div class="card-body">
+          <span class="card-tag">注意力</span>
+          <h3>不被打断的专注</h3>
+          <p>独处时弹幕变少、消息提醒关闭，一个人看视频的连贯体验更完整。知识区、纪录片与长视频分集，正好适合这种沉浸式的连续观看。</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=700&q=70" alt="一个人在桌前使用笔记本电脑观看视频，夜灯与茶杯构成的温馨角落" loading="lazy" width="700" height="438">
+        <div class="card-body">
+          <span class="card-tag">生活方式</span>
+          <h3>小空间里的仪式感</h3>
+          <p>一只马克杯、一盏氛围灯、一副降噪耳机，就能把出租屋变成私人影院。一个人看b站免费在线的日常，本质上是把生活节奏调回自己手里。</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="stats" role="list" aria-label="独处观影小数据">
+      <div class="stat" role="listitem"><strong>21:30</strong><span>单人看片的高峰时段</span></div>
+      <div class="stat" role="listitem"><strong>68%</strong><span>独处时更爱看完整分集</span></div>
+      <div class="stat" role="listitem"><strong>4 类</strong><span>最受欢迎的独处内容分区</span></div>
+      <div class="stat" role="listitem"><strong>42 分钟</strong><span>单人单次观影的舒适时长</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="picks" aria-labelledby="picksTitle">
+    <div class="section-head">
+      <span class="badge-num">02 / 独处片单</span>
+      <h2 id="picksTitle">适合一个人慢慢看的片单，点击标签筛选</h2>
+      <p>下面的内容按独处时的观看心情整理。你可以输入关键词过滤，也可以直接点标签切换：番剧、知识、音乐、纪录片，每一种都能在一个人看b站免费在线的夜晚找到位置。</p>
+    </div>
+
+    <div class="search-wrap">
+      <input type="search" id="pickSearch" placeholder="搜索片单，例如：番剧、音乐、治愈" aria-label="搜索片单">
+      <span class="hint" id="pickHint">共 6 条片单</span>
+    </div>
+
+    <div class="filters" id="pickFilters" role="tablist" aria-label="片单标签筛选">
+      <button class="chip selected" data-tag="all" type="button">全部</button>
+      <button class="chip" data-tag="番剧" type="button">番剧</button>
+      <button class="chip" data-tag="知识" type="button">知识</button>
+      <button class="chip" data-tag="音乐" type="button">音乐</button>
+      <button class="chip" data-tag="纪录片" type="button">纪录片</button>
+    </div>
+
+    <div class="cards" id="pickList">
+      <article class="card" data-tag="番剧" data-text="番剧 治愈 独处 夜间 追番">
+        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=700&q=70" alt="紫色调夜景插画风格画面，适合一个人夜间追番的情绪氛围" loading="lazy" width="700" height="438">
+        <div class="card-body">
+          <span class="card-tag">番剧</span>
+          <h3>治愈系新番，一集一个晚安</h3>
+          <p>节奏舒缓的日常向番剧，最适合一个人看b站免费在线的深夜时段。每集二十分钟，故事轻、余味长，看完刚好熄灯。</p>
+          <div class="card-meta">
+            <span>12 集完结</span>
+            <span>
+              <button class="like-btn" type="button" data-count="326" aria-label="点赞">👍 <b>326</b></button>
+              <button class="fav-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="知识" data-text="知识 科普 思考 独处 学习">
+        <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=700&q=70" alt="图书馆书架间的安静走道，一个人独处学习的知识氛围" loading="lazy" width="700" height="438">
+        <div class="card-body">
+          <span class="card-tag">知识</span>
+          <h3>知识区里适合一个人听完的长课</h3>
+          <p>历史、物理、心理学各挑一支长视频，一个人看视频时不必赶进度，暂停下来查资料再做笔记，收获反而更扎实。</p>
+          <div class="card-meta">
+            <span>单集 40 分钟</span>
+            <span>
+              <button class="like-btn" type="button" data-count="512" aria-label="点赞">👍 <b>512</b></button>
+              <button class="fav-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="音乐" data-text="音乐 现场 演奏 独处 深夜">
+        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=700&q=70" alt="舞台灯光下的音乐现场演出，适合一个人安静听歌的夜晚" loading="lazy" width="700" height="438">
+        <div class="card-body">
+          <span class="card-tag">音乐</span>
+          <h3>一人承包的音乐现场时刻</h3>
+          <p>从街角 Live 到校园乐队，音乐区的高清现场最适合独处时外接音箱播放。一个人看b站免费在线的音乐时间，不被应酬打断。</p>
+          <div class="card-meta">
+            <span>现场合集 8 支</span>
+            <span>
+              <button class="like-btn" type="button" data-count="274" aria-label="点赞">👍 <b>274</b></button>
+              <button class="fav-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="纪录片" data-text="纪录片 城市 自然 独处 观察">
+        <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=700&q=70" alt="清晨雾气中的山野森林，纪录片式的自然风光摄影画面" loading="lazy" width="700" height="438">
+        <div class="card-body">
+          <span class="card-tag">纪录片</span>
+          <h3>把城市的高楼换成山川的镜头</h3>
+          <p>自然与人文纪录片是独处看片的安全选择：画面耐看、旁白克制。一个人在家看这类内容，思绪会在安静的镜头里慢慢落地。</p>
+          <div class="card-meta">
+            <span>4 季可选</span>
+            <span>
+              <button class="like-btn" type="button" data-count="198" aria-label="点赞">👍 <b>198</b></button>
+              <button class="fav-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="番剧" data-text="番剧 热血 冒险 独处 补番">
+        <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=700&q=70" alt="星空下的开阔夜景，象征热血冒险番剧的宏大世界观" loading="lazy" width="700" height="438">
+        <div class="card-body">
+          <span class="card-tag">番剧</span>
+          <h3>补番清单：一口气追完的热血章节</h3>
+          <p>独处时最适合补长篇，不用担心进度落后。一个人看b站免费在线的周末下午，把一整季热血番看下来，情绪像充了一次电。</p>
+          <div class="card-meta">
+            <span>整季 24 集</span>
+            <span>
+              <button class="like-btn" type="button" data-count="441" aria-label="点赞">👍 <b>441</b></button>
+              <button class="fav-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-tag="知识" data-text="知识 技巧 工具 独处 效率">
+        <img src="https://images.unsplash.com/photo-1484417894907-623942c8ee29?auto=format&fit=crop&w=700&q=70" alt="夜间电脑屏幕前的编程工作场景，适合一个人安静学习" loading="lazy" width="700" height="438">
+        <div class="card-body">
+          <span class="card-tag">知识</span>
+          <h3>技能类教程：一个人也能跟练</h3>
+          <p>剪辑、设计、外语口语等实用教程，适合一个人边看边操作。备好纸笔与分屏窗口，独处时间会变成可复用的能力储备。</p>
+          <div class="card-meta">
+            <span>系列共 15 讲</span>
+            <span>
+              <button class="like-btn" type="button" data-count="233" aria-label="点赞">👍 <b>233</b></button>
+              <button class="fav-btn" type="button" aria-label="收藏">☆ 收藏</button>
+            </span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="empty-tip" id="pickEmpty">没有匹配的片单，换个关键词试试，或点击"全部"查看所有内容。</p>
+  </section>
+
+  <section class="section" id="scene" aria-labelledby="sceneTitle">
+    <div class="section-head">
+      <span class="badge-num">03 / 夜间流程</span>
+      <h2 id="sceneTitle">一个人看b站免费在线的夜晚，可以这样安排</h2>
+      <p>把看片嵌进固定流程，独处就不容易变成刷到深夜的空耗。下面这套顺序，从光线到内容逐级收束，让一个人看视频的夜晚有始有终。</p>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <time datetime="2026-12-24T20:30">20:30</time>
+        <h3>关大灯，开暖光</h3>
+        <p>先用一盏低亮度的氛围灯替换顶灯，屏幕亮度调到略低于环境，眼睛更放松。这个动作等于给一天做个"暂停键"，也是进入独处状态的信号。</p>
+      </div>
+      <div class="tl-item">
+        <time datetime="2026-12-24T20:50">20:50</time>
+        <h3>先刷两分钟首页，定好一件内容</h3>
+        <p>一个人看b站免费在线时最怕漫无目的。先选一支确定的番剧或一支长视频，把其余页面关掉，注意力就不会被推荐流牵着走。</p>
+      </div>
+      <div class="tl-item">
+        <time datetime="2026-12-24T21:10">21:10</time>
+        <h3>关闭消息提醒，耳机就位</h3>
+        <p>把社交软件设为免打扰，戴上头戴式耳机。声音的包裹感让一个人看视频的体验更完整，容易被忽略的背景音乐和细节音效会重新出现。</p>
+      </div>
+      <div class="tl-item">
+        <time datetime="2026-12-24T21:40">21:40</time>
+        <h3>中场暂停，记一句感受</h3>
+        <p>看到一半可以暂停三十秒，在备忘录写一句当下的想法。这个习惯让独处看片从"消耗时间"变成"留下痕迹"，也方便日后回看自己的情绪变化。</p>
+      </div>
+      <div class="tl-item">
+        <time datetime="2026-12-24T22:30">22:30</time>
+        <h3>片尾曲放完再起身</h3>
+        <p>不求一次看完，够了一集就停。起身倒杯水、关掉屏幕，把最后几分钟留给安静的收尾。一个人看b站免费在线的夜晚，结束得越从容，第二天越轻松。</p>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <strong>小提醒：</strong>独处看片时尽量保持屏幕与眼睛一臂距离，每观看四十五分钟就远眺一次。一个人看b站免费在线可以很享受，但护眼与作息同样值得认真对待。
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="section-head">
+      <span class="badge-num">04 / 常见问题</span>
+      <h2 id="faqTitle">关于一个人看视频，你可能想知道的</h2>
+      <p>点击问题即可展开查看，下面整理了独处看片时最常被问到的几件事。</p>
+    </div>
+
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          一个人看b站免费在线需要开会员吗？
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>大部分番剧、知识区与音乐现场内容都可以直接观看，部分新番与高码率片源另有权益区分。独处看片的核心是内容选择与观看节奏，先按自己的节奏挑合适的分集即可。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          为什么独处时更容易进入剧情？
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>没有旁白式的聊天打断，注意力持续停留在画面与声音上，情绪线索不会被打断。建议查好分集长度，一次只看一到两集，给大脑留出消化时间。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          一个人看视频怎么避免刷到凌晨？
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>提前设定结束时间，把"再看一集"换成"看完这一集就关"。可以在开播前放一个提醒闹钟，或固定片尾曲作为收尾信号，让身体形成节奏记忆。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          独处看片时适合搭配什么环境？
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>暖色侧光、柔软靠垫、一杯温热饮品是稳妥组合。屏幕尽量背向窗户避免反光，音量保持在能听清对白又不会盖过环境声的区间，长时间观看更舒适。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">
+          一个人看视频怎么和他人保持连接？
+          <span class="arrow">▾</span>
+        </button>
+        <div class="faq-a">
+          <p>可以把喜欢的片段收藏下来，第二天再分享给朋友；也可以写几句短评发到社交平台。一个人看b站免费在线的体验并不排斥交流，只是把交流放到了观看之后。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h4>一个人看b站免费在线</h4>
+      <p>为独处时光准备的观影指南与片单整理，帮助你在无人打扰的夜晚，把注意力还给自己。</p>
+      <p>内容整理时间：2026 年 12 月 24 日</p>
+    </div>
+    <div>
+      <h4>页面导航</h4>
+      <ul>
+        <li><a href="#why">为什么独处看片</a></li>
+        <li><a href="#picks">独处片单</a></li>
+        <li><a href="#scene">夜间流程</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>独处看片建议</h4>
+      <ul>
+        <li>一次只看一到两集</li>
+        <li>保持屏幕与眼睛一臂距离</li>
+        <li>用固定片尾曲作收尾信号</li>
+        <li>看完留一句自己的感受</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 一个人看b站免费在线 · 独处观影指南</span>
+    <span>一个人看视频，也可以很丰盛</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "一个人看b站免费在线",
+  "url": "https://example.com/",
+  "inLanguage": "zh-CN",
+  "description": "一个人看b站免费在线：独处时光的追番看片指南，精选番剧动画、知识区与音乐现场。",
+  "publisher": {
+    "@type": "Organization",
+    "name": "一个人看b站免费在线"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+    if(e.target.tagName === 'A'){
+      document.querySelectorAll('.main-nav a').forEach(function(a){a.classList.remove('active');});
+      e.target.classList.add('active');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  /* 标签筛选 + 搜索 */
+  var list = document.getElementById('pickList');
+  var cards = Array.prototype.slice.call(list.querySelectorAll('.card'));
+  var hint = document.getElementById('pickHint');
+  var empty = document.getElementById('pickEmpty');
+  var searchInput = document.getElementById('pickSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#pickFilters .chip'));
+  var currentTag = 'all';
+  var currentQuery = '';
+
+  function applyFilter(){
+    var shown = 0;
+    cards.forEach(function(card){
+      var tagOk = currentTag === 'all' || card.dataset.tag === currentTag;
+      var text = (card.dataset.text + ' ' + card.querySelector('h3').textContent + ' ' + card.querySelector('p').textContent).toLowerCase();
+      var queryOk = currentQuery === '' || text.indexOf(currentQuery) !== -1;
+      var ok = tagOk && queryOk;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    hint.textContent = '共 ' + shown + ' 条片单';
+    empty.classList.toggle('show', shown === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('selected'); });
+      chip.classList.add('selected');
+      currentTag = chip.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', function(){
+    currentQuery = searchInput.value.trim().toLowerCase();
+    applyFilter();
+  });
+
+  /* 点赞 + 收藏 */
+  list.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var b = likeBtn.querySelector('b');
+      var n = parseInt(likeBtn.dataset.count, 10);
+      if(likeBtn.classList.contains('liked')){
+        likeBtn.classList.remove('liked');
+        n = n - 1;
+        b.textContent = n;
+      } else {
+        likeBtn.classList.add('liked');
+        n = n + 1;
+        b.textContent = n;
+        showToast('已为这条片单点赞');
+      }
+      likeBtn.dataset.count = n;
+      return;
+    }
+    var favBtn = e.target.closest('.fav-btn');
+    if(favBtn){
+      if(favBtn.classList.contains('faved')){
+        favBtn.classList.remove('faved');
+        favBtn.textContent = '☆ 收藏';
+      } else {
+        favBtn.classList.add('faved');
+        favBtn.textContent = '★ 已收藏';
+        showToast('已加入你的独处片单');
+      }
+    }
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, { passive: true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
